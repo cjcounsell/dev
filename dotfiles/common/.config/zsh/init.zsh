@@ -7,6 +7,9 @@ plugins=(git)
 [[ -f "$HOME/.proxy" ]] && source "$HOME/.proxy"
 command -v proxyon >/dev/null 2>&1 && proxyon
 
+fpath+=("$HOME/.local/share/zsh/site-functions")
+autoload -Uz compinit && compinit
+
 # Initialize tools if installed
 command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
 command -v tmuxifier >/dev/null 2>&1 && eval "$(tmuxifier init -)"
