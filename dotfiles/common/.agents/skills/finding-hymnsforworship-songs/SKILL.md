@@ -1,6 +1,6 @@
 ---
 name: finding-hymnsforworship-songs
-description: Use when building worship song lists, singing programs, or devotionals from the Hymns for Worship (Revised) or Supplement hymnals, or when any task needs hymn numbers, titles, keys, time signatures, or scripture cross-references verified on hymnsforworship.app. Triggers include mentions of Hymns for Worship, HFWR, HFWS, the supplement, a cappella church of Christ singings, or hymn lookups citing the hymnsforworship site.
+description: Use when planning worship song lists, a cappella singings, or devotionals using Hymns for Worship Revised (HFWR), Supplement (HFWS), eChoice, or the local Auxiliary Songs collection (z-numbers), or when verifying hymn numbers, titles, keys, time signatures, or scripture references on hymnsforworship.app.
 ---
 
 # Finding Songs on hymnsforworship.app
@@ -45,6 +45,12 @@ rows = [tuple(cells[i:i+5]) for i in range(0, len(cells)-4, 5)]
 **Per-hymn details (key, scripture refs, other books).** From the hymnal page: `agent-browser find text "Title" click`. Detail page shows heading `NNN. Title`, a SCRIPTURE REFERENCES section, TOPICAL CLASSIFICATIONS, and an "Other hymnals & arrangements" table. Do **not** webfetch `/hymns/{id}` for keys/refs — extraction drops them (observed: reported key "C" when the hymn is Ab, missed the Col 3:16 ref). Quote titles containing apostrophes carefully in the shell.
 
 **By verse or theme.** `/library/indexes/scripture` fetches cleanly (verse → hymn number, title, book, key). `/library/topics` renders only headings via fetch — browse it with agent-browser if needed.
+
+## Local Auxiliary Songs
+
+When local auxiliary songs or z-numbers are in scope, read the [25-song auxiliary reference](references/auxiliary-songs.md). It preserves the user's local titles and identifiers alongside verified website catalog references.
+
+Cite the local collection as **Auxiliary #zN** and a website edition separately as **eChoice #NNNNN**, **Revised #N**, or **Supplement #NNNN**. Local z-numbers are not printed Supplement numbers; a website title match does not establish that the local arrangement is identical. Unmatched local songs remain available for singing, but require the user's lyrics or score to verify musical details or ambiguous thematic connections.
 
 ## Gotchas
 
